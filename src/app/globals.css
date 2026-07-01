@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #0A0A0C;
+  --obsidian-mid: #131317;
+  --obsidian-surface: #1C1C22;
+  --obsidian-raised: #24242C;
+  --cobalt: #1A3FD4;
+  --cobalt-light: #2F55F0;
+  --cobalt-pale: rgba(26, 63, 212, 0.12);
+  --gold: #C9A84C;
+  --gold-light: #E2C46A;
+  --gold-pale: rgba(201, 168, 76, 0.12);
+  --ivory: #F0EBE0;
+  --ivory-muted: #B8B2A4;
+  --ivory-dim: rgba(240, 235, 224, 0.35);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(201, 168, 76, 0.25);
+  --border-cobalt: rgba(47, 85, 240, 0.35);
+  --success: #27AE60;
+  --warning: #E67E22;
+  --danger: #C0392B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--ivory);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--obsidian-mid); }
+::-webkit-scrollbar-thumb { background: var(--obsidian-raised); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cobalt); }
+
+/* Score ring animation */
+@keyframes scoreRingDraw {
+  from { stroke-dashoffset: 414.69; }
+}
+
+/* Pulse animation for AI badge */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-dot {
+  animation: pulse 2s infinite;
+}
+
+/* Loader spin */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--obsidian-raised);
+  border-top-color: var(--cobalt-light);
+  border-right-color: var(--gold);
+  animation: spin 1s linear infinite;
+}
+
+/* Progress bar transition */
+.progress-fill {
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dimension bar */
+.dim-bar-fill {
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Score arc */
+.score-arc {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotate(-90deg);
+  transform-origin: 80px 80px;
+}
+
+/* Option button hover state */
+.option-btn {
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option-btn:hover {
+  border-color: rgba(47, 85, 240, 0.4);
+  background: var(--cobalt-pale);
+}
+
+.option-btn.selected {
+  border-color: var(--cobalt-light);
+  background: var(--cobalt-pale);
+}
+
+/* Version card hover */
+.version-card {
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.version-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--cobalt-light);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
